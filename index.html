@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu 12 Con Giáp Việt Nam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 50%, #e8f5e9 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        body.dark-mode .header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #546e7a;
+            font-size: 1em;
+            font-weight: 400;
+        }
+
+        body.dark-mode .header p {
+            color: #8b8b9a;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .timeline-container {
+            max-height: 550px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .timeline-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .timeline-container::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        body.dark-mode .timeline-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: #90caf9;
+            border-radius: 10px;
+        }
+
+        body.dark-mode .timeline-container::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.4);
+        }
+
+        .timeline-container::-webkit-scrollbar-thumb:hover {
+            background: #42a5f5;
+        }
+
+        body.dark-mode .timeline-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(102, 126, 234, 0.6);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 32px;
+            padding-bottom: 24px;
+            border-left: 1px solid #bbdefb;
+            margin-left: 8px;
+        }
+
+        body.dark-mode .timeline-item {
+            border-left: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline-item:last-child {
+            border-left: 1px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -5px;
+            top: 2px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1976d2;
+            border: 2px solid #ffffff;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .timeline-dot {
+            background: #667eea;
+            border: 2px solid #0a0a1a;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.4);
+            box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.2);
+        }
+
+        body.dark-mode .timeline-item:hover .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline-year {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 6px;
+        }
+
+        body.dark-mode .timeline-year {
+            color: #667eea;
+        }
+
+        .timeline-zodiac {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e3f2fd;
+            padding: 4px 12px;
+            border-radius: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #0d47a1;
+            font-size: 0.85em;
+        }
+
+        body.dark-mode .timeline-zodiac {
+            background: rgba(102, 126, 234, 0.12);
+            color: #b0b0c0;
+        }
+
+        .timeline-zodiac-icon {
+            font-size: 1.2em;
+        }
+
+        .timeline-event {
+            color: #546e7a;
+            font-size: 0.88em;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+
+        body.dark-mode .timeline-event {
+            color: #8b8b9a;
+        }
+
+        .current-year-marker {
+            background: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+        }
+
+        body.dark-mode .current-year-marker {
+            background: #ff6b6b;
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.2);
+        }
+
+        .timeline-item.current {
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding: 12px;
+            padding-left: 32px;
+            margin-left: 0;
+            border-left: 1px solid #4caf50;
+        }
+
+        body.dark-mode .timeline-item.current {
+            background: rgba(255, 107, 107, 0.05);
+            border-left: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .card {
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 24px rgba(25, 118, 210, 0.08);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        body.dark-mode .card {
+            background: rgba(15, 15, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            border-color: #1976d2;
+            box-shadow: 0 8px 32px rgba(25, 118, 210, 0.15);
+        }
+
+        body.dark-mode .card:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #1976d2;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e3f2fd;
+        }
+
+        body.dark-mode .card-title {
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #37474f;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        body.dark-mode label {
+            color: #b0b0c0;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: #f5f5f5;
+            border: 1px solid #cfd8dc;
+            border-radius: 10px;
+            font-size: 1em;
+            color: #263238;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body.dark-mode input[type="number"] {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #1976d2;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        body.dark-mode input[type="number"]:focus {
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        input[type="number"]::placeholder {
+            color: #90a4ae;
+        }
+
+        body.dark-mode input[type="number"]::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        button:not(.theme-toggle) {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode button:not(.theme-toggle) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        button:not(.theme-toggle)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:not(.theme-toggle):hover::before {
+            left: 100%;
+        }
+
+        button:not(.theme-toggle):hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(25, 118, 210, 0.35);
+        }
+
+        body.dark-mode button:not(.theme-toggle):hover {
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+        }
+
+        button:not(.theme-toggle):active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+            border: 1px solid #1976d2;
+            border-radius: 12px;
+            display: none;
+            position: relative;
+        }
+
+        body.dark-mode .result {
+            background: rgba(102, 126, 234, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .result.show {
+            display: block;
+            animation: scaleIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .zodiac-icon {
+            text-align: center;
+            font-size: 5em;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 12px rgba(25, 118, 210, 0.3));
+        }
+
+        body.dark-mode .zodiac-icon {
+            filter: drop-shadow(0 4px 12px rgba(102, 126, 234, 0.4));
+        }
+
+        .zodiac-name {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #0d47a1;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        body.dark-mode .zodiac-name {
+            color: #fff;
+        }
+
+        .zodiac-details {
+            text-align: center;
+            color: #37474f;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        body.dark-mode .zodiac-details {
+            color: #b0b0c0;
+        }
+
+        .error {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+            font-size: 0.9em;
+        }
+
+        body.dark-mode .error {
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid rgba(255, 82, 82, 0.3);
+            color: #ff9999;
+        }
+
+        .error.show {
+            display: block;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .zodiac-item {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        body.dark-mode .zodiac-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .zodiac-item:hover {
+            transform: translateY(-4px);
+            border-color: #1976d2;
+            background: #e3f2fd;
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.15);
+        }
+
+        body.dark-mode .zodiac-item:hover {
+            border-color: rgba(102, 126, 234, 0.4);
+            background: rgba(102, 126, 234, 0.08);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .zodiac-item.current {
+            background: #e3f2fd;
+            border-color: #1976d2;
+        }
+
+        body.dark-mode .zodiac-item.current {
+            background: rgba(102, 126, 234, 0.12);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .zodiac-item-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+
+        .zodiac-item-name {
+            font-size: 1em;
+            font-weight: 600;
+            color: #0d47a1;
+            margin-bottom: 4px;
+        }
+
+        body.dark-mode .zodiac-item-name {
+            color: #fff;
+        }
+
+        .zodiac-item-english {
+            font-size: 0.75em;
+            color: #546e7a;
+        }
+
+        body.dark-mode .zodiac-item-english {
+            color: #8b8b9a;
+        }
+
+        .zodiac-item-order {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #f5f5f5;
+            color: #78909c;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+
+        body.dark-mode .zodiac-item-order {
+            background: rgba(255, 255, 255, 0.08);
+            color: #8b8b9a;
+        }
+
+        .current-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #1976d2;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.65em;
+            font-weight: 600;
+        }
+
+        body.dark-mode .current-badge {
+            background: #667eea;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: #ffffff !important;
+            border: 1px solid #e0e0e0;
+            border-top: none !important;
+            border-radius: 16px;
+            max-width: 700px;
+            max-height: 90vh;
+            width: 100%;
+            padding: 32px;
+            position: relative;
+            animation: slideUp 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .modal-content::before,
+        .modal-content::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .modal-content > *:first-child:not(.modal-close):not(.modal-header) {
+            display: none !important;
+        }
+
+        body.dark-mode .modal-content {
+            background: rgba(15, 15, 30, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            display: none !important;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+        }
+
+        .modal-header::before,
+        .modal-header::after {
+            display: none !important;
+        }
+
+        .modal-icon {
+            font-size: 4em;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 12px rgba(25, 118, 210, 0.3));
+        }
+
+        body.dark-mode .modal-icon {
+            filter: drop-shadow(0 4px 12px rgba(102, 126, 234, 0.4));
+        }
+
+        .modal-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #0d47a1;
+            margin-bottom: 8px;
+        }
+
+        body.dark-mode .modal-title {
+            color: #fff;
+        }
+
+        .modal-subtitle {
+            color: #546e7a;
+            font-size: 0.95em;
+        }
+
+        body.dark-mode .modal-subtitle {
+            color: #8b8b9a;
+        }
+
+        .modal-body {
+            color: #37474f;
+            line-height: 1.7;
+        }
+
+        body.dark-mode .modal-body {
+            color: #b0b0c0;
+        }
+
+        .modal-footer {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e3f2fd;
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-items: center;
+        }
+
+        body.dark-mode .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-close-btn {
+            padding: 5px 12px !important;
+            background: #546e7a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.7em !important;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 6px rgba(84, 110, 122, 0.25);
+            position: relative;
+            overflow: hidden;
+            width: auto !important;
+            max-width: max-content !important;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .modal-close-btn {
+            background: #667eea;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.35);
+        }
+
+        .modal-close-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left 0.4s;
+        }
+
+        .modal-close-btn:hover::before {
+            left: 100%;
+        }
+
+        .modal-close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(84, 110, 122, 0.35);
+            background: #455a64;
+        }
+
+        body.dark-mode .modal-close-btn:hover {
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.45);
+            background: #7c8ff5;
+        }
+
+        .modal-close-btn:active {
+            transform: translateY(0);
+        }
+
+        .close-icon {
+            font-size: 0.9em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .close-text {
+            letter-spacing: 0.1px;
+            font-size: 0.95em;
+        }
+
+        .info-section {
+            margin-bottom: 18px;
+            padding: 16px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            border-left: 3px solid #1976d2;
+        }
+
+        body.dark-mode .info-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #667eea;
+        }
+
+        .info-label {
+            color: #1976d2;
+            font-weight: 600;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        body.dark-mode .info-label {
+            color: #667eea;
+        }
+
+        .info-value {
+            color: #263238;
+            font-size: 0.95em;
+        }
+
+        body.dark-mode .info-value {
+            color: #e0e0e0;
+        }
+
+        .element-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            background: #e3f2fd;
+            border: 1px solid #1976d2;
+            border-radius: 16px;
+            color: #0d47a1;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        body.dark-mode .element-badge {
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            color: #b0b0c0;
+        }
+
+        .years-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .year-tag {
+            padding: 5px 10px;
+            background: #e3f2fd;
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #1976d2;
+        }
+
+        body.dark-mode .year-tag {
+            background: rgba(255, 255, 255, 0.06);
+            color: #b0b0c0;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 40px 0;
+        }
+
+        body.dark-mode .section-divider {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            padding: 0;
+            outline: none;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(15, 15, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.3);
+        }
+
+        body.dark-mode .theme-toggle:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .theme-icon {
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* Tooltip for zodiac items */
+        .zodiac-item-tooltip {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #263238;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.75em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+
+        .zodiac-item:hover .zodiac-item-tooltip {
+            opacity: 1;
+        }
+
+        @media (max-width: 1200px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .modal-content {
+                padding: 28px 24px;
+            }
+
+            .timeline-container {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 0.9em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card-title {
+                font-size: 1.1em;
+            }
+
+            .zodiac-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 10px;
+            }
+
+            .zodiac-item {
+                padding: 14px 10px;
+            }
+
+            .zodiac-item-icon {
+                font-size: 2.2em;
+            }
+
+            .zodiac-icon {
+                font-size: 4em;
+            }
+
+            .zodiac-name {
+                font-size: 1.5em;
+            }
+
+            .modal-content {
+                padding: 24px 20px;
+            }
+
+            .modal-icon {
+                font-size: 3.5em;
+            }
+
+            .modal-title {
+                font-size: 1.4em;
+            }
+
+            .info-section {
+                padding: 14px;
+            }
+        }
+
+        /* Scroll animation */
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: slideInFromBottom 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle Button -->
+    <button class="theme-toggle" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <h1>🐉 12 Con Giáp Việt Nam</h1>
+            <p>Khám phá con giáp của bạn theo văn hóa truyền thống Việt Nam</p>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <div class="card-title">
+                    <span>🔍</span>
+                    <span>Tra Cứu Con Giáp</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="yearInput">Nhập năm sinh của bạn</label>
+                    <input type="number" id="yearInput" placeholder="Ví dụ: 1990" min="1" max="9999">
+                </div>
+
+                <button onclick="findZodiac()">Tìm Con Giáp Của Tôi</button>
+
+                <div class="error" id="errorMessage"></div>
+
+                <div class="result" id="result">
+                    <div class="zodiac-icon" id="zodiacIcon"></div>
+                    <div class="zodiac-name" id="zodiacName"></div>
+                    <div class="zodiac-details" id="zodiacDetails"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>📜</span>
+                    <span>Dòng Thời Gian Lịch Sử</span>
+                </div>
+                <div style="color: #546e7a; line-height: 1.5; font-size: 0.85em; margin-bottom: 18px;">
+                    <p>
+                        Các sự kiện lịch sử quan trọng và con giáp tương ứng
+                    </p>
+                </div>
+                <div class="timeline-container" id="timelineContainer">
+                    <!-- Timeline will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>📅</span>
+                <span>Bảng 12 Con Giáp</span>
+            </div>
+            <div class="zodiac-grid" id="zodiacGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="zodiacModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="modal-subtitle" id="modalSubtitle"></div>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <div class="info-label">Ý Nghĩa</div>
+                    <div class="info-value" id="modalMeaning"></div>
+                </div>
+                <div class="info-section">
+                    <div class="info-label">Đặc Điểm Tính Cách</div>
+                    <div class="info-value" id="modalPersonality"></div>
+                </div>
+                <div class="info-section">
+                    <div class="info-label">Mô Tả</div>
+                    <div class="info-value" id="modalDescription"></div>
+                </div>
+                <div class="info-section">
+                    <div class="info-label">Ngũ Hành</div>
+                    <div class="info-value">
+                        <span class="element-badge" id="modalElement"></span>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <div class="info-label">Màu May Mắn</div>
+                    <div class="info-value" id="modalLucky"></div>
+                </div>
+                <div class="info-section">
+                    <div class="info-label">Các Năm Tương Ứng</div>
+                    <div class="years-list" id="modalYears"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeModal()">
+                    <span class="close-icon">✕</span>
+                    <span class="close-text">Đóng</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Zodiac data with meanings and characteristics
+        const zodiacData = [
+            {
+                order: 1,
+                vietnamese: 'Tý',
+                english: 'Rat',
+                icon: '🐀',
+                meaning: 'Thông minh, nhanh nhẹn',
+                description: 'Người tuổi Tý thường thông minh, linh hoạt và có khả năng thích nghi tốt. Họ giỏi kinh doanh, biết nắm bắt cơ hội và có tư duy nhạy bén.',
+                element: 'Thủy',
+                personality: 'Lanh lợi, cần cù, tiết kiệm',
+                lucky: 'Màu xanh lam, vàng kim',
+                years: '1900, 1912, 1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020'
+            },
+            {
+                order: 2,
+                vietnamese: 'Sửu',
+                english: 'Buffalo',
+                icon: '🐃',
+                meaning: 'Chăm chỉ, kiên nhẫn',
+                description: 'Người tuổi Sửu có tính cách trầm tĩnh, kiên nhẫn và chăm chỉ. Họ đáng tin cậy, có trách nhiệm và luôn hoàn thành công việc một cách chu đáo.',
+                element: 'Thổ',
+                personality: 'Trung thực, cần cù, bền bỉ',
+                lucky: 'Màu vàng, xanh lá',
+                years: '1901, 1913, 1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021'
+            },
+            {
+                order: 3,
+                vietnamese: 'Dần',
+                english: 'Tiger',
+                icon: '🐅',
+                meaning: 'Dũng cảm, mạnh mẽ',
+                description: 'Người tuổi Dần can đảm, tự tin và có khí chất lãnh đạo. Họ nhiệt huyết, quyết đoán và không ngại đương đầu với thử thách.',
+                element: 'Mộc',
+                personality: 'Dũng cảm, tự tin, độc lập',
+                lucky: 'Màu xanh lá, cam',
+                years: '1902, 1914, 1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022'
+            },
+            {
+                order: 4,
+                vietnamese: 'Mão',
+                english: 'Cat',
+                icon: '🐈',
+                meaning: 'Khéo léo, tinh tế',
+                description: 'Người tuổi Mão nhạy cảm, tinh tế và có khiếu thẩm mỹ. Họ thông minh, khéo léo trong giao tiếp và yêu thích sự hòa bình. Đây là điểm đặc biệt của con giáp Việt Nam!',
+                element: 'Mộc',
+                personality: 'Nhẹ nhàng, khéo léo, thận trọng',
+                lucky: 'Màu hồng, tím',
+                years: '1903, 1915, 1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023'
+            },
+            {
+                order: 5,
+                vietnamese: 'Thìn',
+                english: 'Dragon',
+                icon: '🐉',
+                meaning: 'Quyền lực, may mắn',
+                description: 'Người tuổi Thìn tràn đầy năng lượng, tự tin và có tham vọng lớn. Họ là biểu tượng của quyền lực, thành công và may mắn trong văn hóa Á Đông.',
+                element: 'Thổ',
+                personality: 'Tự tin, tham vọng, lạc quan',
+                lucky: 'Màu vàng, đỏ',
+                years: '1904, 1916, 1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024'
+            },
+            {
+                order: 6,
+                vietnamese: 'Tỵ',
+                english: 'Snake',
+                icon: '🐍',
+                meaning: 'Thông thái, bí ẩn',
+                description: 'Người tuổi Tỵ sâu sắc, thông thái và có trực giác tốt. Họ thường suy nghĩ kỹ càng, hành động thận trọng và có khả năng phán đoán chính xác.',
+                element: 'Hỏa',
+                personality: 'Thông minh, bí ẩn, quyến rũ',
+                lucky: 'Màu đỏ, đen',
+                years: '1905, 1917, 1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025'
+            },
+            {
+                order: 7,
+                vietnamese: 'Ngọ',
+                english: 'Horse',
+                icon: '🐴',
+                meaning: 'Tự do, nhiệt huyết',
+                description: 'Người tuổi Ngọ năng động, nhiệt tình và yêu tự do. Họ có tinh thần phiêu lưu, thích khám phá và luôn tràn đầy năng lượng tích cực.',
+                element: 'Hỏa',
+                personality: 'Năng động, tự do, nhiệt tình',
+                lucky: 'Màu đỏ, vàng',
+                years: '1906, 1918, 1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026'
+            },
+            {
+                order: 8,
+                vietnamese: 'Mùi',
+                english: 'Goat',
+                icon: '🐐',
+                meaning: 'Hiền lành, nghệ sĩ',
+                description: 'Người tuổi Mùi nhẹ nhàng, nhân hậu và có tâm hồn nghệ sĩ. Họ yêu thích cái đẹp, có khiếu sáng tạo và luôn quan tâm đến người khác.',
+                element: 'Thổ',
+                personality: 'Hiền lành, sáng tạo, nhạy cảm',
+                lucky: 'Màu xanh lá, tím',
+                years: '1907, 1919, 1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027'
+            },
+            {
+                order: 9,
+                vietnamese: 'Thân',
+                english: 'Monkey',
+                icon: '🐒',
+                meaning: 'Thông minh, linh hoạt',
+                description: 'Người tuổi Thân thông minh, nhanh nhẹn và đầy sáng tạo. Họ có khiếu hài hước, thích giao lưu và luôn tìm ra giải pháp độc đáo cho mọi vấn đề.',
+                element: 'Kim',
+                personality: 'Thông minh, hài hước, linh hoạt',
+                lucky: 'Màu trắng, vàng kim',
+                years: '1908, 1920, 1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028'
+            },
+            {
+                order: 10,
+                vietnamese: 'Dậu',
+                english: 'Rooster',
+                icon: '🐓',
+                meaning: 'Cần cù, trung thực',
+                description: 'Người tuổi Dậu chăm chỉ, trung thực và có tính kỷ luật cao. Họ tự tin, thẳng thắn và luôn nỗ lực hết mình trong công việc.',
+                element: 'Kim',
+                personality: 'Trung thực, tự tin, cần cù',
+                lucky: 'Màu vàng, nâu',
+                years: '1909, 1921, 1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029'
+            },
+            {
+                order: 11,
+                vietnamese: 'Tuất',
+                english: 'Dog',
+                icon: '🐕',
+                meaning: 'Trung thành, chính trực',
+                description: 'Người tuổi Tuất trung thành, chính trực và đáng tin cậy. Họ có trách nhiệm, luôn bảo vệ người thân và sẵn sàng giúp đỡ mọi người.',
+                element: 'Thổ',
+                personality: 'Trung thành, chính trực, tận tâm',
+                lucky: 'Màu đỏ, xanh lá',
+                years: '1910, 1922, 1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030'
+            },
+            {
+                order: 12,
+                vietnamese: 'Hợi',
+                english: 'Pig',
+                icon: '🐖',
+                meaning: 'Chân thành, hào phóng',
+                description: 'Người tuổi Hợi chân thành, hào phóng và lạc quan. Họ có tấm lòng nhân hậu, thích giúp đỡ người khác và luôn nhìn nhận cuộc sống một cách tích cực.',
+                element: 'Thủy',
+                personality: 'Chân thành, hào phóng, lạc quan',
+                lucky: 'Màu vàng, xám',
+                years: '1911, 1923, 1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019, 2031'
+            }
+        ];
+
+        const BASE_YEAR = 1900;
+
+        // Historical events data
+        const historicalEvents = [
+            { year: 2025, event: 'Năm hiện tại - Kỷ nguyên số hóa và AI phát triển mạnh mẽ' },
+            { year: 2024, event: 'Năm Rồng - Việt Nam đẩy mạnh chuyển đổi số quốc gia' },
+            { year: 2020, event: 'Đại dịch COVID-19 bùng phát toàn cầu' },
+            { year: 2016, event: 'Cựu Tổng thống Mỹ Barack Obama thăm Việt Nam' },
+            { year: 2015, event: 'Cộng đồng Kinh tế ASEAN (AEC) chính thức ra đời' },
+            { year: 2012, event: 'Việt Nam kỷ niệm 1000 năm Thăng Long - Hà Nội' },
+            { year: 2008, event: 'Khủng hoảng tài chính toàn cầu' },
+            { year: 2007, event: 'Việt Nam gia nhập WTO - Mở cửa hội nhập quốc tế' },
+            { year: 2000, event: 'Bước vào thiên niên kỷ mới - Kỷ nguyên Internet bùng nổ' },
+            { year: 1995, event: 'Việt Nam gia nhập ASEAN' },
+            { year: 1986, event: 'Đổi Mới - Bước ngoặt lịch sử của Việt Nam' },
+            { year: 1975, event: 'Giải phóng miền Nam, thống nhất đất nước' },
+            { year: 1969, event: 'Con người đầu tiên đặt chân lên Mặt Trăng' },
+            { year: 1954, event: 'Chiến thắng Điện Biên Phủ - Lừng lẫy năm châu' },
+            { year: 1945, event: 'Cách mạng Tháng Tám thành công - Nước Việt Nam Dân chủ Cộng hòa ra đời' },
+            { year: 1930, event: 'Đảng Cộng sản Việt Nam được thành lập' },
+            { year: 1945, event: 'Kết thúc Thế chiến II' },
+            { year: 1939, event: 'Thế chiến II bắt đầu' },
+            { year: 1914, event: 'Thế chiến I bắt đầu' },
+            { year: 1900, event: 'Bước vào thế kỷ 20 - Kỷ nguyên công nghiệp' }
+        ];
+
+        function calculateZodiac(year) {
+            if (!Number.isInteger(year) || year < 1 || year > 9999) {
+                throw new Error('Năm phải là số nguyên từ 1 đến 9999');
+            }
+
+            const cyclePosition = (year - BASE_YEAR) % 12;
+            const adjustedPosition = cyclePosition < 0 ? cyclePosition + 12 : cyclePosition;
+
+            return zodiacData[adjustedPosition];
+        }
+
+        // Populate timeline
+        function populateTimeline() {
+            const container = document.getElementById('timelineContainer');
+            const currentYear = new Date().getFullYear();
+
+            historicalEvents.forEach(event => {
+                const zodiac = calculateZodiac(event.year);
+                const isCurrent = event.year === currentYear;
+
+                const item = document.createElement('div');
+                item.className = 'timeline-item' + (isCurrent ? ' current' : '');
+
+                item.innerHTML = `
+                    <div class="timeline-dot ${isCurrent ? 'current-year-marker' : ''}"></div>
+                    <div class="timeline-year">${event.year}</div>
+                    <div class="timeline-zodiac">
+                        <span class="timeline-zodiac-icon">${zodiac.icon}</span>
+                        <span>${zodiac.vietnamese}</span>
+                    </div>
+                    <div class="timeline-event">${event.event}</div>
+                `;
+
+                container.appendChild(item);
+            });
+        }
+
+        window.findZodiac = function() {
+            const yearInput = document.getElementById('yearInput');
+            const year = parseInt(yearInput.value);
+            const errorMessage = document.getElementById('errorMessage');
+            const result = document.getElementById('result');
+
+            // Hide previous results
+            errorMessage.classList.remove('show');
+            result.classList.remove('show');
+
+            try {
+                const zodiac = calculateZodiac(year);
+
+                document.getElementById('zodiacIcon').textContent = zodiac.icon;
+                document.getElementById('zodiacName').textContent =
+                    `${zodiac.vietnamese} (${zodiac.english})`;
+                document.getElementById('zodiacDetails').innerHTML =
+                    `<div style="font-size: 1em; color: #0d47a1; margin-bottom: 8px;">Năm ${year}</div>` +
+                    `<div style="color: #1976d2; font-weight: 600; margin-bottom: 12px;">${zodiac.meaning}</div>` +
+                    `<div style="font-size: 0.9em; line-height: 1.6; margin-bottom: 12px; color: #37474f;">${zodiac.description}</div>` +
+                    `<div style="font-size: 0.85em; color: #546e7a;">` +
+                    `<strong style="color: #37474f;">Ngũ hành:</strong> ${zodiac.element} • ` +
+                    `<strong style="color: #37474f;">Thứ tự:</strong> ${zodiac.order}/12</div>` +
+                    `<button onclick="showZodiacDetail(${zodiac.order - 1})" style="margin-top: 14px; padding: 10px 18px; background: #1976d2; border: none; color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9em; transition: all 0.3s;">Xem Chi Tiết</button>`;
+
+                result.classList.add('show');
+            } catch (error) {
+                errorMessage.textContent = '❌ ' + error.message;
+                errorMessage.classList.add('show');
+            }
+        }
+
+        window.showZodiacDetail = function(index) {
+            const zodiac = zodiacData[index];
+            const modal = document.getElementById('zodiacModal');
+
+            document.getElementById('modalIcon').textContent = zodiac.icon;
+            document.getElementById('modalTitle').textContent = `${zodiac.vietnamese} (${zodiac.english})`;
+            document.getElementById('modalSubtitle').textContent = zodiac.meaning;
+            document.getElementById('modalMeaning').textContent = zodiac.meaning;
+            document.getElementById('modalPersonality').textContent = zodiac.personality;
+            document.getElementById('modalDescription').textContent = zodiac.description;
+            document.getElementById('modalElement').textContent = zodiac.element;
+            document.getElementById('modalLucky').textContent = zodiac.lucky;
+
+            // Display years
+            const yearsContainer = document.getElementById('modalYears');
+            yearsContainer.innerHTML = '';
+            zodiac.years.split(', ').forEach(year => {
+                const yearTag = document.createElement('div');
+                yearTag.className = 'year-tag';
+                yearTag.textContent = year;
+                yearsContainer.appendChild(yearTag);
+            });
+
+            modal.classList.add('show');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('zodiacModal').classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('zodiacModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Populate zodiac grid
+        const zodiacGrid = document.getElementById('zodiacGrid');
+        const currentYear = new Date().getFullYear();
+        const currentZodiac = calculateZodiac(currentYear);
+
+        zodiacData.forEach((zodiac, index) => {
+            const isCurrent = zodiac.order === currentZodiac.order;
+
+            const item = document.createElement('div');
+            item.className = 'zodiac-item' + (isCurrent ? ' current' : '');
+            item.onclick = () => {
+                showZodiacDetail(index);
+            };
+
+            item.innerHTML = `
+                ${isCurrent ? '<div class="current-badge">Năm nay</div>' : ''}
+                <div class="zodiac-item-order">${zodiac.order}</div>
+                <div class="zodiac-item-icon">${zodiac.icon}</div>
+                <div class="zodiac-item-name">${zodiac.vietnamese}</div>
+                <div class="zodiac-item-english">${zodiac.english}</div>
+                <div class="zodiac-item-tooltip">Click để xem chi tiết</div>
+            `;
+
+            zodiacGrid.appendChild(item);
+        });
+
+        // Allow Enter key to submit
+        document.getElementById('yearInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                findZodiac();
+            }
+        });
+
+        // Auto-fill current year on load
+        document.getElementById('yearInput').value = currentYear;
+        findZodiac();
+
+        // Populate timeline on load
+        populateTimeline();
+
+        // Dark Mode Toggle Function
+        window.toggleDarkMode = function() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+
+            body.classList.toggle('dark-mode');
+
+            // Update icon
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+            } else {
+                themeIcon.textContent = '🌙';
+            }
+        }
+
+        // Load theme on page load
+        loadTheme();
+    </script>
+</body>
+</html>
+

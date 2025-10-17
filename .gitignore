@@ -55,3 +55,19 @@ pids
 
 # Yarn Integrity file
 .yarn-integrity
+
+# Temporary files
+uploads/
+*.zip
+
+# Documentation (keep only README.md and LICENSE)
+CLEANUP_REPORT.md
+DEPLOYMENT_GUIDE.md
+FINAL_SUMMARY.md
+HOSTING_READY.md
+PROJECT_STATUS.md
+QUICK_START.md
+SUMMARY.md
+UPLOAD_INSTRUCTIONS.txt
+*.bat
+*.sh
