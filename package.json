@@ -21,16 +21,16 @@
     "typescript",
     "lunar-calendar"
   ],
-  "author": "Luu Trong Hieu",
+  "author": "HADT20",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tronghieu/vietnamese-zodiac-signs.git"
+    "url": "git+https://github.com/HADT20/12-Con-giap-VN.git"
   },
   "bugs": {
-    "url": "https://github.com/tronghieu/vietnamese-zodiac-signs/issues"
+    "url": "https://github.com/HADT20/12-Con-giap-VN/issues"
   },
-  "homepage": "https://github.com/tronghieu/vietnamese-zodiac-signs#readme",
+  "homepage": "https://github.com/HADT20/12-Con-giap-VN#readme",
   "devDependencies": {
     "@types/jest": "^29.5.5",
     "@types/node": "^20.6.0",

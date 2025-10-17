@@ -135,8 +135,8 @@ Kiểm tra xem một năm có phải của con giáp cụ thể hay không.
 
 ```bash
 # Clone repository
-git clone https://github.com/tronghieu/vietnamese-zodiac-signs.git
-cd vietnamese-zodiac-signs
+git clone https://github.com/HADT20/12-Con-giap-VN.git
+cd 12-Con-giap-VN
 
 # Cài đặt dependencies
 npm install
@@ -359,8 +359,8 @@ interface ZodiacOptions {
 
 ```bash
 # Clone the repository
-git clone https://github.com/tronghieu/vietnamese-zodiac-signs.git
-cd vietnamese-zodiac-signs
+git clone https://github.com/HADT20/12-Con-giap-VN.git
+cd 12-Con-giap-VN
 
 # Install dependencies
 npm install
